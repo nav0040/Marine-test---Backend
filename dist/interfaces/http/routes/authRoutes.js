@@ -39,6 +39,10 @@ export function authRouter() {
             res.status(401).json({ error: "Invalid credentials" });
             return;
         }
+        if (user.isActive === false) {
+            res.status(401).json({ error: "Invalid credentials" });
+            return;
+        }
         const ok = await bcrypt.compare(password, user.passwordHash);
         if (!ok) {
             res.status(401).json({ error: "Invalid credentials" });

@@ -6,12 +6,14 @@ export declare const UserModel: mongoose.Model<{
     shipIds: mongoose.Types.ObjectId[];
     email: string;
     passwordHash: string;
+    isActive: boolean;
 } & mongoose.DefaultTimestampProps, {}, {}, {}, mongoose.Document<unknown, {}, {
     name: string;
     role: "ADMIN" | "CREW" | "COMPLIANCE_VIEWER";
     shipIds: mongoose.Types.ObjectId[];
     email: string;
     passwordHash: string;
+    isActive: boolean;
 } & mongoose.DefaultTimestampProps, {}, {
     timestamps: true;
 }> & {
@@ -20,6 +22,7 @@ export declare const UserModel: mongoose.Model<{
     shipIds: mongoose.Types.ObjectId[];
     email: string;
     passwordHash: string;
+    isActive: boolean;
 } & mongoose.DefaultTimestampProps & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -32,12 +35,14 @@ export declare const UserModel: mongoose.Model<{
     shipIds: mongoose.Types.ObjectId[];
     email: string;
     passwordHash: string;
+    isActive: boolean;
 } & mongoose.DefaultTimestampProps, mongoose.Document<unknown, {}, mongoose.FlatRecord<{
     name: string;
     role: "ADMIN" | "CREW" | "COMPLIANCE_VIEWER";
     shipIds: mongoose.Types.ObjectId[];
     email: string;
     passwordHash: string;
+    isActive: boolean;
 } & mongoose.DefaultTimestampProps>, {}, mongoose.MergeType<mongoose.DefaultSchemaOptions, {
     timestamps: true;
 }>> & mongoose.FlatRecord<{
@@ -46,6 +51,7 @@ export declare const UserModel: mongoose.Model<{
     shipIds: mongoose.Types.ObjectId[];
     email: string;
     passwordHash: string;
+    isActive: boolean;
 } & mongoose.DefaultTimestampProps> & {
     _id: mongoose.Types.ObjectId;
 } & {

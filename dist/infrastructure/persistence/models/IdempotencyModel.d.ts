@@ -1,14 +1,14 @@
 import mongoose from "mongoose";
 export declare const IdempotencyModel: mongoose.Model<{
-    route: string;
     createdAt: NativeDate;
+    route: string;
     statusCode: number;
     key: string;
     userId: mongoose.Types.ObjectId;
     responseBody: string;
 }, {}, {}, {}, mongoose.Document<unknown, {}, {
-    route: string;
     createdAt: NativeDate;
+    route: string;
     statusCode: number;
     key: string;
     userId: mongoose.Types.ObjectId;
@@ -16,8 +16,8 @@ export declare const IdempotencyModel: mongoose.Model<{
 }, {}, {
     timestamps: false;
 }> & {
-    route: string;
     createdAt: NativeDate;
+    route: string;
     statusCode: number;
     key: string;
     userId: mongoose.Types.ObjectId;
@@ -29,15 +29,15 @@ export declare const IdempotencyModel: mongoose.Model<{
 }, mongoose.Schema<any, mongoose.Model<any, any, any, any, any, any>, {}, {}, {}, {}, {
     timestamps: false;
 }, {
-    route: string;
     createdAt: NativeDate;
+    route: string;
     statusCode: number;
     key: string;
     userId: mongoose.Types.ObjectId;
     responseBody: string;
 }, mongoose.Document<unknown, {}, mongoose.FlatRecord<{
-    route: string;
     createdAt: NativeDate;
+    route: string;
     statusCode: number;
     key: string;
     userId: mongoose.Types.ObjectId;
@@ -45,8 +45,8 @@ export declare const IdempotencyModel: mongoose.Model<{
 }>, {}, mongoose.MergeType<mongoose.DefaultSchemaOptions, {
     timestamps: false;
 }>> & mongoose.FlatRecord<{
-    route: string;
     createdAt: NativeDate;
+    route: string;
     statusCode: number;
     key: string;
     userId: mongoose.Types.ObjectId;

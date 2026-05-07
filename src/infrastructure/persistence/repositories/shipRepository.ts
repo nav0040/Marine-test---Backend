@@ -21,7 +21,10 @@ export async function findUsersForAssignment(shipId?: string): Promise<
     createdAt: string;
   }[]
 > {
-  const filter: Record<string, unknown> = { role: "CREW" };
+  const filter: Record<string, unknown> = {
+    role: "CREW",
+    $nor: [{ isActive: false }],
+  };
   if (shipId) filter.shipIds = new mongoose.Types.ObjectId(shipId);
   const users = await UserModel.find(filter).sort({ name: 1 }).lean();
   return users.map((u) => ({

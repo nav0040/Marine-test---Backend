@@ -2,6 +2,7 @@ import type { NextFunction, Request, Response } from "express";
 import { ACCESS_TOKEN_COOKIE } from "../cookies.js";
 import { verifyAccessToken } from "../lib/jwt.js";
 import type { UserRole } from "../../../domain/types.js";
+import { UserModel } from "../../../infrastructure/persistence/models/UserModel.js";
 
 export interface AuthedUser {
   id: string;
@@ -25,7 +26,7 @@ function extractBearerToken(req: Request): string | undefined {
   return undefined;
 }
 
-export function authMiddleware(req: Request, res: Response, next: NextFunction) {
+export async function authMiddleware(req: Request, res: Response, next: NextFunction) {
   const token = extractBearerToken(req);
   if (!token) {
     res.status(401).json({ error: "Missing or invalid authorization" });
@@ -33,6 +34,11 @@ export function authMiddleware(req: Request, res: Response, next: NextFunction) 
   }
   try {
     const p = verifyAccessToken(token);
+    const row = await UserModel.findById(p.sub).select("isActive").lean();
+    if (!row || row.isActive === false) {
+      res.status(401).json({ error: "Account disabled or invalid" });
+      return;
+    }
     req.user = { id: p.sub, role: p.role, shipIds: p.shipIds };
     next();
   } catch {

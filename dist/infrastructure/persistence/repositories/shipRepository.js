@@ -10,7 +10,10 @@ export async function createShip(name, code) {
     return { id: s._id.toString(), name: s.name, code: s.code };
 }
 export async function findUsersForAssignment(shipId) {
-    const filter = { role: "CREW" };
+    const filter = {
+        role: "CREW",
+        $nor: [{ isActive: false }],
+    };
     if (shipId)
         filter.shipIds = new mongoose.Types.ObjectId(shipId);
     const users = await UserModel.find(filter).sort({ name: 1 }).lean();

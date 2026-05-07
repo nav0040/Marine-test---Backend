@@ -5,5 +5,7 @@ const userSchema = new mongoose.Schema({
     role: { type: String, enum: ["ADMIN", "CREW", "COMPLIANCE_VIEWER"], required: true },
     name: { type: String, required: true, trim: true },
     shipIds: [{ type: mongoose.Schema.Types.ObjectId, ref: "Ship" }],
+    /** When false, user cannot sign in and is hidden from active crew lists (soft delete). */
+    isActive: { type: Boolean, default: true },
 }, { timestamps: true });
 export const UserModel = mongoose.model("User", userSchema);

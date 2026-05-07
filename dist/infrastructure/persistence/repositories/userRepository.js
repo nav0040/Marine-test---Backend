@@ -19,8 +19,12 @@ export async function createUser(input) {
     });
     return u;
 }
+/** Excludes soft-deleted (inactive) crew; legacy documents without isActive stay included. */
+function activeCrewOnly() {
+    return { $nor: [{ isActive: false }] };
+}
 function crewRoleScopeFilter(scope) {
-    const filter = { role: "CREW" };
+    const filter = { role: "CREW", ...activeCrewOnly() };
     if (scope.shipId) {
         filter.shipIds = new mongoose.Types.ObjectId(scope.shipId);
     }
@@ -39,4 +43,88 @@ export async function countCrewCreatedInScope(scope) {
         ...crewRoleScopeFilter(scope),
         createdAt: { $gte: scope.periodFrom, $lte: scope.periodTo },
     });
+}
+function escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+function crewShipMatch(shipId) {
+    if (!shipId)
+        return {};
+    return { shipIds: new mongoose.Types.ObjectId(shipId) };
+}
+function scopeStatusFilter(scope) {
+    if (scope === "active")
+        return activeCrewOnly();
+    if (scope === "inactive")
+        return { isActive: false };
+    return {};
+}
+function crewRowStatus(u) {
+    return u.isActive === false ? "REMOVED" : "ACTIVE";
+}
+/** Fleet-wide active vs removed counts (optional ship filter). Ignores search text. */
+export async function countCrewByStatus(shipId) {
+    const ship = crewShipMatch(shipId);
+    const [activeTotal, removedTotal] = await Promise.all([
+        UserModel.countDocuments({ role: "CREW", ...ship, ...activeCrewOnly() }),
+        UserModel.countDocuments({ role: "CREW", ...ship, isActive: false }),
+    ]);
+    return { activeTotal, removedTotal };
+}
+export async function listCrewPaginated(params) {
+    const page = Math.max(1, params.page);
+    const pageSize = Math.min(100, Math.max(1, params.pageSize));
+    const scope = params.scope ?? "active";
+    const filter = {
+        role: "CREW",
+        ...crewShipMatch(params.shipId),
+        ...scopeStatusFilter(scope),
+    };
+    const search = params.search?.trim();
+    if (search) {
+        const rx = new RegExp(escapeRegex(search), "i");
+        filter.$or = [{ name: rx }, { email: rx }];
+    }
+    const [summary, total, users] = await Promise.all([
+        countCrewByStatus(params.shipId),
+        UserModel.countDocuments(filter),
+        UserModel.find(filter)
+            .sort({ createdAt: -1 })
+            .skip((page - 1) * pageSize)
+            .limit(pageSize)
+            .lean(),
+    ]);
+    return {
+        summary,
+        total,
+        crew: users.map((u) => ({
+            id: u._id.toString(),
+            name: u.name,
+            email: u.email,
+            shipIds: (u.shipIds ?? []).map((id) => id.toString()),
+            createdAt: u.createdAt
+                ? new Date(u.createdAt).toISOString()
+                : new Date(0).toISOString(),
+            status: crewRowStatus(u),
+        })),
+    };
+}
+export async function softDeactivateCrewById(id) {
+    let oid;
+    try {
+        oid = new mongoose.Types.ObjectId(id);
+    }
+    catch {
+        return { ok: false, reason: "NOT_FOUND" };
+    }
+    const u = await UserModel.findById(oid).lean();
+    if (!u)
+        return { ok: false, reason: "NOT_FOUND" };
+    if (u.role !== "CREW")
+        return { ok: false, reason: "NOT_CREW" };
+    if (u.isActive === false)
+        return { ok: false, reason: "ALREADY_INACTIVE" };
+    const email = typeof u.email === "string" ? u.email : id;
+    await UserModel.updateOne({ _id: oid }, { $set: { isActive: false } });
+    return { ok: true, email };
 }

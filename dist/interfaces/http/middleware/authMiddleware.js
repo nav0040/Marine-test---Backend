@@ -1,5 +1,6 @@
 import { ACCESS_TOKEN_COOKIE } from "../cookies.js";
 import { verifyAccessToken } from "../lib/jwt.js";
+import { UserModel } from "../../../infrastructure/persistence/models/UserModel.js";
 function extractBearerToken(req) {
     const h = req.headers.authorization;
     if (h?.startsWith("Bearer "))
@@ -9,7 +10,7 @@ function extractBearerToken(req) {
         return c;
     return undefined;
 }
-export function authMiddleware(req, res, next) {
+export async function authMiddleware(req, res, next) {
     const token = extractBearerToken(req);
     if (!token) {
         res.status(401).json({ error: "Missing or invalid authorization" });
@@ -17,6 +18,11 @@ export function authMiddleware(req, res, next) {
     }
     try {
         const p = verifyAccessToken(token);
+        const row = await UserModel.findById(p.sub).select("isActive").lean();
+        if (!row || row.isActive === false) {
+            res.status(401).json({ error: "Account disabled or invalid" });
+            return;
+        }
         req.user = { id: p.sub, role: p.role, shipIds: p.shipIds };
         next();
     }
