@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { MaintenanceTaskModel } from "../models/MaintenanceTaskModel.js";
+import { MaintenanceTaskModel } from "../../models/MaintenanceTaskModel.js";
 import { mapMaintenanceTask } from "../mappers/toDomain.js";
 function buildQuery(filters) {
     const q = {};

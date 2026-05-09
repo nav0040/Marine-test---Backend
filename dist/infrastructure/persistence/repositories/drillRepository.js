@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { ScheduledDrillModel } from "../models/ScheduledDrillModel.js";
+import { ScheduledDrillModel } from "../../models/ScheduledDrillModel.js";
 import { mapScheduledDrill } from "../mappers/toDomain.js";
 function buildQuery(filters) {
     const q = {};

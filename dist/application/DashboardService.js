@@ -1,8 +1,12 @@
+/**
+ * Fleet KPI aggregation: reads repositories, applies compliance rules from {@link ComplianceCalculator},
+ * and builds dashboard API payloads. Kept as one module so period math and serialization stay in sync with `/api/dashboard`.
+ */
 import { env } from "../config/env.js";
 import { completedMaintenancePercent, drillParticipationPercent, isDrillMissed, isMaintenanceOverdue, weightedOverall, } from "../domain/compliance/ComplianceCalculator.js";
-import { drillRepository } from "../infrastructure/persistence/repositories/drillRepository.js";
-import { maintenanceRepository } from "../infrastructure/persistence/repositories/maintenanceRepository.js";
-import { countCrewCreatedInScope, countCrewInScope, } from "../infrastructure/persistence/repositories/userRepository.js";
+import { drillRepository } from "./repositories/drillRepository.js";
+import { maintenanceRepository } from "./repositories/maintenanceRepository.js";
+import { countCrewCreatedInScope, countCrewInScope, } from "./repositories/userRepository.js";
 function maintFilters(opts) {
     return opts.shipId ? { shipId: opts.shipId } : opts.shipIds?.length ? { shipIds: opts.shipIds } : {};
 }

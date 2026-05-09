@@ -1,4 +1,4 @@
-import { IdempotencyModel } from "../infrastructure/persistence/models/IdempotencyModel.js";
+import { IdempotencyModel } from "../infrastructure/models/IdempotencyModel.js";
 export function idempotentRouteKey(req) {
     return `${req.method} ${req.path}`;
 }

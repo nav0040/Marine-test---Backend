@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
-import { UserModel } from "../models/UserModel.js";
+import { UserModel } from "../../models/UserModel.js";
 export async function findUserByEmail(email) {
     return UserModel.findOne({ email: email.toLowerCase() });
 }
@@ -128,3 +128,10 @@ export async function softDeactivateCrewById(id) {
     await UserModel.updateOne({ _id: oid }, { $set: { isActive: false } });
     return { ok: true, email };
 }
+export const userRepository = {
+    findUserByEmail,
+    findUserById,
+    createUser,
+    listCrewPaginated,
+    softDeactivateCrewById,
+};

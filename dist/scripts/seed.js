@@ -8,11 +8,11 @@ dotenv.config();
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import { env } from "../config/env.js";
-import { ShipModel } from "../infrastructure/persistence/models/ShipModel.js";
-import { UserModel } from "../infrastructure/persistence/models/UserModel.js";
-import { MaintenanceTaskModel } from "../infrastructure/persistence/models/MaintenanceTaskModel.js";
-import { ScheduledDrillModel } from "../infrastructure/persistence/models/ScheduledDrillModel.js";
-import { AuditLogModel } from "../infrastructure/persistence/models/AuditLogModel.js";
+import { ShipModel } from "../infrastructure/models/ShipModel.js";
+import { UserModel } from "../infrastructure/models/UserModel.js";
+import { MaintenanceTaskModel } from "../infrastructure/models/MaintenanceTaskModel.js";
+import { ScheduledDrillModel } from "../infrastructure/models/ScheduledDrillModel.js";
+import { AuditLogModel } from "../infrastructure/models/AuditLogModel.js";
 function addDays(base, days) {
     const d = new Date(base);
     d.setUTCDate(d.getUTCDate() + days);
