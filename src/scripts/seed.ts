@@ -135,18 +135,18 @@ async function seed() {
   const maintenancePayload = [
     // —— MV Atlantic Runner (s1)
     {
-      shipId: s1._id,
-      title: "Engine room bilge pump inspection",
-      description: "Weekly checklist per SMS.",
+    shipId: s1._id,
+    title: "Engine room bilge pump inspection",
+    description: "Weekly checklist per SMS.",
       dueDate: addDays(now, 3),
       status: "PENDING" as const,
-      assignedUserIds: [crew._id],
-      notes: [],
-      createdById: admin._id,
+    assignedUserIds: [crew._id],
+    notes: [],
+    createdById: admin._id,
     },
     {
-      shipId: s1._id,
-      title: "Fire extinguisher pressure verification",
+    shipId: s1._id,
+    title: "Fire extinguisher pressure verification",
       description: "All decks — spot checks.",
       dueDate: addDays(now, -2),
       status: "IN_PROGRESS" as const,
@@ -273,9 +273,9 @@ async function seed() {
       description: "Port rescue boat — 10 min at load.",
       dueDate: addDays(now, -4),
       status: "IN_PROGRESS" as const,
-      assignedUserIds: [crew._id],
-      notes: [],
-      createdById: admin._id,
+    assignedUserIds: [crew._id],
+    notes: [],
+    createdById: admin._id,
     },
     {
       shipId: s1._id,
@@ -290,9 +290,9 @@ async function seed() {
     },
     // —— MV Pacific Guardian (s2)
     {
-      shipId: s2._id,
-      title: "Lifeboat release gear lubrication",
-      description: "Starboard lifeboat.",
+    shipId: s2._id,
+    title: "Lifeboat release gear lubrication",
+    description: "Starboard lifeboat.",
       dueDate: addDays(now, 3),
       status: "PENDING" as const,
       assignedUserIds: [crew2._id],
@@ -429,9 +429,9 @@ async function seed() {
       description: "Vendor patch — verify load cases.",
       dueDate: addDays(now, 12),
       status: "PENDING" as const,
-      assignedUserIds: [],
-      notes: [],
-      createdById: admin._id,
+    assignedUserIds: [],
+    notes: [],
+    createdById: admin._id,
     },
     {
       shipId: s3._id,
@@ -470,8 +470,8 @@ async function seed() {
 
   const drillPayload = [
     {
-      shipId: s1._id,
-      drillType: "Fire drill",
+    shipId: s1._id,
+    drillType: "Fire drill",
       scheduledAt: d1,
       complianceWindowEndsAt: drillWindowEnd(d1),
       status: "SCHEDULED" as const,
@@ -480,8 +480,8 @@ async function seed() {
         { userId: crew3._id, attended: false },
         { userId: crew4._id, attended: false },
       ],
-      expectedParticipants: 12,
-      createdById: admin._id,
+    expectedParticipants: 12,
+    createdById: admin._id,
     },
     {
       shipId: s1._id,
@@ -544,14 +544,14 @@ async function seed() {
       createdById: admin._id,
     },
     {
-      shipId: s2._id,
-      drillType: "Evacuation drill",
+    shipId: s2._id,
+    drillType: "Evacuation drill",
       scheduledAt: d6,
       complianceWindowEndsAt: drillWindowEnd(d6),
       status: "MISSED" as const,
-      attendance: [],
-      expectedParticipants: 10,
-      createdById: admin._id,
+    attendance: [],
+    expectedParticipants: 10,
+    createdById: admin._id,
     },
     {
       shipId: s2._id,
