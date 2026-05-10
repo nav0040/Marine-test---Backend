@@ -1,13 +1,9 @@
 node_modules/
 dist/
 
-# Environment — machine-local secrets and overrides (never commit).
-# Track only non-secret templates such as `.env.example` in version control.
+# Environment — do not commit any .env-based files
 .env
 .env.*
-!.env.example
-!.env.sample
-!.env.*.example
 
 # Logs
 *.log
