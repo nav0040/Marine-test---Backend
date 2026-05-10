@@ -10,12 +10,15 @@ async function main() {
   const app = createApp();
   const server = http.createServer(app);
   attachSocketIo(server);
-  server.listen(env.port, () => {
+  const host = process.env.RENDER ? "0.0.0.0" : undefined;
+  server.listen(env.port, host, () => {
     console.log(`Marine Ops API listening on http://localhost:${env.port}`);
   });
 }
 
 main().catch((e) => {
-  console.error(e);
+  const message = e instanceof Error ? e.message : String(e);
+  console.error("[marine-ops-api] failed to start:", message);
+  if (e instanceof Error && e.stack) console.error(e.stack);
   process.exit(1);
 });
