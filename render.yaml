@@ -1,0 +1,19 @@
+# Render Blueprint — https://render.com/docs/infrastructure-as-code
+# After connecting this repo, use Blueprint or copy Build/Start into the service settings.
+services:
+  - type: web
+    name: marine-ops-api
+    runtime: node
+    buildCommand: npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Set real values in the dashboard (Secrets) — do not commit secrets.
+      - key: JWT_SECRET
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
